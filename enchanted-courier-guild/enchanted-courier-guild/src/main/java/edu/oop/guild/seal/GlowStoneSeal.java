@@ -7,7 +7,7 @@ public class GlowStoneSeal implements PackageSeal {
     // wrap label in glow stones
     @Override
     public String apply(String label) {
-        Objects.requireNonNull(label);
+        Objects.requireNonNull(label, "label cannot be null");
         return "◆ " + label + " ◆";
     }
 

@@ -9,7 +9,7 @@ public class ExpressDeliveryStrategy implements DeliveryCostStrategy {
     // higher base and rates, bigger fragile fee
     @Override
     public int estimateCoins(DeliveryRequest request) {
-        Objects.requireNonNull(request);
+        Objects.requireNonNull(request, "request cannot be null");
         int coins = 25 + 2 * request.getWeightKg() + 4 * request.getDistanceLeagues();
         return request.isFragile() ? coins + 10 : coins;
     }

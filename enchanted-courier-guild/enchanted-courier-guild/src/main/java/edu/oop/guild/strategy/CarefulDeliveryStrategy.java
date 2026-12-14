@@ -10,7 +10,7 @@ public class CarefulDeliveryStrategy implements DeliveryCostStrategy {
     // base + weight + distance + handling by package type
     @Override
     public int estimateCoins(DeliveryRequest request) {
-        Objects.requireNonNull(request);
+        Objects.requireNonNull(request, "request cannot be null");
         int coins = 20 + 2 * request.getWeightKg() + 2 * request.getDistanceLeagues();
         return coins + handlingFee(request.getPackageType());
     }

@@ -7,7 +7,7 @@ public class SkyRibbonSeal implements PackageSeal {
     // wrap label in clouds
     @Override
     public String apply(String label) {
-        Objects.requireNonNull(label);
+        Objects.requireNonNull(label, "label cannot be null");
         return "☁ " + label + " ☁";
     }
 

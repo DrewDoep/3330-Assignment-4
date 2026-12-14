@@ -19,7 +19,7 @@ public interface Creature {
 
     // fits own realm and weight limit
     default boolean canCarry(DeliveryRequest request) {
-        Objects.requireNonNull(request);
+        Objects.requireNonNull(request, "request cannot be null");
         return request.getDestinationRealm() == nativeRealm()
                 && request.getWeightKg() <= carryingCapacityKg();
     }
