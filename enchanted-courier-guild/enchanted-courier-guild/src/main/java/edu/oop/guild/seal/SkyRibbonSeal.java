@@ -11,6 +11,7 @@ public class SkyRibbonSeal implements PackageSeal {
         return "☁ " + label + " ☁";
     }
 
+    // ribbon is weaker than stone
     @Override
     public int durability() {
         return 7;

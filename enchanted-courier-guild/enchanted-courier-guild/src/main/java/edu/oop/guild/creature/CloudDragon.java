@@ -2,6 +2,7 @@ package edu.oop.guild.creature;
 
 import edu.oop.guild.model.RealmType;
 
+// sky courier, strong but sky only
 public class CloudDragon implements Creature {
 
     @Override

@@ -11,6 +11,7 @@ public class GlowStoneSeal implements PackageSeal {
         return "◆ " + label + " ◆";
     }
 
+    // stone holds up better underground
     @Override
     public int durability() {
         return 12;
