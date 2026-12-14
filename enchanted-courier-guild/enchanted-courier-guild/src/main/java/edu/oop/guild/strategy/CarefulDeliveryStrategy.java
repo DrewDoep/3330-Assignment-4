@@ -7,11 +7,17 @@ import java.util.Objects;
 
 public class CarefulDeliveryStrategy implements DeliveryCostStrategy {
 
+    private static final int BASE_COINS = 20;
+    private static final int COINS_PER_KG = 2;
+    private static final int COINS_PER_LEAGUE = 2;
+
     // base + weight + distance + handling by package type
     @Override
     public int estimateCoins(DeliveryRequest request) {
         Objects.requireNonNull(request, "request cannot be null");
-        int coins = 20 + 2 * request.getWeightKg() + 2 * request.getDistanceLeagues();
+        int coins = BASE_COINS
+                + COINS_PER_KG * request.getWeightKg()
+                + COINS_PER_LEAGUE * request.getDistanceLeagues();
         return coins + handlingFee(request.getPackageType());
     }
 
